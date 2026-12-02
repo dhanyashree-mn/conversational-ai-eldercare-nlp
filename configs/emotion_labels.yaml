@@ -1,0 +1,34 @@
+# Buckets used by the app
+target_labels:
+  - neutral
+  - positive
+  - concerned
+
+# Map common dataset labels -> our buckets
+mapping:
+  # Neutral
+  neutral: neutral
+  calm: neutral
+
+  # Positive
+  happy: positive
+  pleased: positive
+
+  # Concerned (negative/activated or low mood)
+  sad: concerned
+  fear: concerned
+  fearful: concerned
+  angry: concerned
+  anger: concerned
+  disgust: concerned
+  surprised: concerned    # treat as concern trigger for safer responses
+  contempt: concerned
+  anxiety: concerned
+  frustrated: concerned
+
+# Dataset-specific hints (optional, informational)
+datasets:
+  crema-d:
+    note: "Labels include 'ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD'. Map to concerned/positive/neutral as above."
+  ravdess:
+    note: "Labels include 'angry', 'disgust', 'fearful', 'happy', 'neutral', 'sad', 'surprised', 'calm'."

@@ -1,0 +1,30 @@
+# Weekly Update — Week 1 (Foundations)
+
+## Done
+- Python 3.10 virtual environment created; core libraries installed (Flask, Transformers, PyTorch CPU, faster-whisper, etc.).
+- FFmpeg installed and added to PATH (verified).
+- Project scaffold created (folders, `app.py`, `/health`, homepage).
+- Scope & intents documented in `docs/requirements.md`.
+- Config defaults added in `configs/thresholds.yaml`.
+
+## In Progress
+- ASR wrapper (`asr/whisper_wrapper.py`) — wire up faster-whisper and latency logging.
+- Seed datasets: intent utterances CSV, synthetic clinic notes.
+
+## Next (Planned for Week 2)
+- Finish ASR endpoint + small smoke tests.
+- Build intent dataset seed and train baseline (TF-IDF + LR).
+- Prepare DistilBERT fine-tune script.
+
+## Risks / Blockers
+- Package installs over slow network (mitigation: `--no-cache-dir`, CPU wheels, postpone Jupyter).
+- CPU-only latency for Whisper (mitigation: tiny for demos, small for evaluation).
+- Dataset domain gap (mitigation: ASR-noisy test set and robustness checks).
+
+## Decisions Needed
+- Confirm default ASR model for eval vs demo (small vs tiny).
+- Finalise the 6-intent set and slot details.
+- Agree on success thresholds (intent macro-F1 on ASR transcripts; emotion macro-F1 + “concerned” false positives).
+
+## Notes
+- Desktop app plan adopted (PySide6). Web UI remains useful for early tests, but desktop is the delivery target.

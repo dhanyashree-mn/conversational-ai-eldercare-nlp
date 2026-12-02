@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Elder Assistant (MVP)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Overall page basics */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 20px;              /* larger base font size for readability */
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #4b5563;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .column {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .row {
+      margin: 12px 0;
+    }
+
+    .card-label {
+      font-weight: 600;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* Big, friendly buttons */
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 600;
+      background: #2563eb;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .primary-button.rec.active {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    .primary-button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .primary-button:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .primary-button span.icon {
+      margin-right: 8px;
+      font-size: 22px;
+    }
+
+    /* Secondary buttons (repeat, refresh) */
+    .secondary-button {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .secondary-button:hover {
+      background: #e5e7eb;
+    }
+
+    label {
+      margin: 0 10px;
+      font-size: 18px;
+    }
+
+    /* 🔹 Make conversation boxes taller */
+    textarea,
+    .box {
+      width: 90%;
+      min-height: 90px;   /* was 90px – now much taller */
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 20px;
+    }
+
+    /* Slightly taller for assistant reply, so it visually anchors the card */
+    #assistant {
+      min-height: 90px;
+    }
+
+    .meta {
+      font-size: 16px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    .status-text {
+      font-size: 16px;
+      color: #6b7280;
+      margin-left: 12px;
+    }
+
+    .reminder-list {
+      list-style: none;
+      padding-left: 1.2rem;
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .reminder-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .reminder-list li:last-child {
+      border-bottom: none;
+    }
+
+    #due-feed {
+      font-size: 18px;
+      color: #374151;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 18px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      .card {
+        padding: 14px 14px;
+      }
+      textarea,
+      .box {
+        min-height: 140px;
+        min-width : 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <h1>Elder Assistant (MVP)</h1>
+    <div class="subtitle">
+      Speak to set medication reminders, check how you’re doing, or hear a friendly reply.
+    </div>
+
+    <div class="layout">
+      <!-- Left: Conversation -->
+      <div class="column">
+        <div class="card">
+          <h2>Conversation</h2>
+
+          <div class="row">
+            <button id="btn" class="primary-button rec">
+              <span class="icon">🎙️</span>
+              <span>Start</span>
+            </button>
+
+            <label>
+              <input type="checkbox" id="slow" />
+              Slow mode
+            </label>
+
+            <button id="repeat" class="secondary-button">🔁 Repeat</button>
+            <span id="status" class="status-text"></span>
+          </div>
+
+          <div class="row">
+            <div class="card-label">Transcript</div>
+            <textarea id="transcript" readonly></textarea>
+          </div>
+
+          <div class="row">
+            <div class="card-label">Assistant</div>
+            <textarea id="assistant" readonly></textarea>
+            <div id="meta" class="meta"></div>
+          </div>
+        </div>
+      </div>
+      <div id="action-area" style="margin-top:12px;"></div>
+
+      <!-- Right: Reminders & Due notifications -->
+      <div class="column">
+        <div class="card">
+          <h2>Reminders</h2>
+          <section>
+            <h3 style="margin-top:0;">Pending Reminders</h3>
+            <div style="margin:0.5rem 0;">
+              <button id="btn-refresh-rem" type="button" class="secondary-button">Refresh</button>
+              <select id="rem-status" style="font-size:18px; padding:4px 8px; border-radius:999px; border:1px solid #d1d5db;">
+                <option value="pending" selected>pending</option>
+                <option value="all">all</option>
+                <option value="done">done</option>
+                <option value="cancelled">cancelled</option>
+              </select>
+            </div>
+            <ul id="rem-list" class="reminder-list"></ul>
+          </section>
+
+          <section style="margin-top:1rem;">
+            <h3>Due Notifications</h3>
+            <div id="due-feed">
+              <em>No due notifications yet.</em>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const btn = document.getElementById('btn');
+  const repeatBtn = document.getElementById('repeat');
+  const slow = document.getElementById('slow');
+  const statusEl = document.getElementById('status');
+  const tEl = document.getElementById('transcript');
+  const aEl = document.getElementById('assistant');
+  const metaEl = document.getElementById('meta');
+
+  let mediaRecorder = null;
+  let chunks = [];
+  let lastReply = "";
+
+  function setStatus(s) { statusEl.textContent = s; }
+  function setBusy(b)  { btn.disabled = b; repeatBtn.disabled = b; }
+
+  // --- TTS helpers (Web Speech API) ---
+  function speak(text) {
+    if (!window.speechSynthesis || !text) return;
+    window.speechSynthesis.cancel();  // stop any previous
+    const u = new SpeechSynthesisUtterance(text);
+    // Optional: slower rate for clarity
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  }
+  function repeatSpeak() { speak(lastReply); }
+
+  async function ensureRecorder() {
+    if (mediaRecorder) return mediaRecorder;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("Browser does not support audio recording. Use Chrome/Edge on desktop.");
+      throw new Error("getUserMedia unsupported");
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+    mediaRecorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mediaRecorder.onstop = onStop;
+    return mediaRecorder;
+  }
+
+  async function startRec() {
+    const rec = await ensureRecorder();
+    chunks = [];
+    rec.start();
+    btn.classList.add('active');
+    btn.querySelector('span:last-child').textContent = "Stop";
+    setStatus("Recording…");
+  }
+
+  function stopRec() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      setStatus("Processing…");
+    }
+  }
+
+  async function onStop() {
+    try {
+      setBusy(true);
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      const form = new FormData();
+      form.append('audio', blob, 'recording.webm');
+
+      const resp = await fetch('/api/voice', { method: 'POST', body: form });
+      if (!resp.ok) throw new Error(`Server ${resp.status}`);
+      const data = await resp.json();
+
+      const actionDiv = document.getElementById("action-area");
+      actionDiv.innerHTML = "";
+          
+      if (data.action) {
+        if (data.action.type === "dial") {
+          if (data.action.tel) {
+            actionDiv.innerHTML = `
+              <a href="tel:${data.action.tel}" class="primary-button" style="text-decoration:none;">
+                📞 ${data.action.label || "Call"}
+              </a>
+            `;
+          } else {
+            actionDiv.innerHTML = `<div style="color:#b00;">Phone number is not configured.</div>`;
+          }
+        }
+      
+        if (data.action.type === "quick_dials") {
+          const items = data.action.items || [];
+          if (items.length === 0) {
+            actionDiv.innerHTML = `<div>No quick dials configured.</div>`;
+          } else {
+            const buttons = items.map(it => {
+              const disabled = !it.tel;
+              const href = disabled ? "#" : `tel:${it.tel}`;
+              const style = disabled ? "opacity:0.5;pointer-events:none;" : "";
+              return `
+                <a href="${href}" class="primary-button" style="text-decoration:none;margin:6px;display:inline-block;${style}">
+                  📞 ${it.label}
+                </a>
+              `;
+            }).join("");
+          
+            actionDiv.innerHTML = `<div>${buttons}</div>`;
+          }
+        }
+      }
+      
+
+      tEl.value = data.transcript || "";
+      aEl.value = data.reply || "";
+      lastReply = aEl.value;
+
+      const emo = data.emotion || {};
+      const asr = data.asr_meta || {};
+      const intent = data.intent || "";
+      const icon = emo.label === "concerned" ? "😟" : emo.label === "positive" ? "😊" : "🙂";
+      metaEl.innerHTML = [
+        intent && `Intent: ${intent} (${(data.intent_conf||0).toFixed(2)})`,
+        emo.label && `Emotion: ${icon} ${emo.label} (${(emo.confidence||0).toFixed(2)})`,
+        asr.model && `ASR: ${asr.model}, ${asr.latency_ms||'–'} ms`
+      ].filter(Boolean).join(" • ");
+
+      if (slow.checked) await new Promise(r => setTimeout(r, 400));
+      speak(lastReply);                       // 🔊 auto-speak reply
+      setStatus("Ready");
+    } catch (e) {
+      console.error(e);
+      setStatus("Error: " + e.message);
+      alert("Error: " + e.message);
+    } finally {
+      btn.classList.remove('active');
+      btn.querySelector('span:last-child').textContent = "Start";
+      setBusy(false);
+    }
+  }
+
+  btn.addEventListener('click', () => {
+    if (!mediaRecorder || mediaRecorder.state !== "recording") startRec();
+    else stopRec();
+  });
+
+  repeatBtn.addEventListener('click', repeatSpeak);
+})();
+</script>
+<script>
+async function refreshReminders() {
+  const status = document.getElementById('rem-status').value;
+  const resp = await fetch(`/api/reminders?status=${encodeURIComponent(status)}`);
+  const data = await resp.json();
+  const ul = document.getElementById('rem-list');
+  ul.innerHTML = '';
+  if (!data.items || data.items.length === 0) {
+    ul.innerHTML = '<li><em>No reminders to show.</em></li>';
+    return;
+  }
+  for (const r of data.items) {
+    const li = document.createElement('li');
+    const when = r.due_utc?.replace('T',' ').replace('Z',' UTC');
+    li.textContent = `#${r.id} — ${r.title || 'reminder'}${r.medication ? ' ('+r.medication+')' : ''} — due ${when} — [${r.status}]`;
+    ul.appendChild(li);
+  }
+}
+
+async function pollDue() {
+  try {
+    const resp = await fetch('/api/due?clear=1');  // clear after reading
+    const data = await resp.json();
+    const box = document.getElementById('due-feed');
+    if (!data.due || data.due.length === 0) {
+      return; // keep previous feed; nothing new
+    }
+    const frag = document.createDocumentFragment();
+    for (const d of data.due) {
+      const div = document.createElement('div');
+      div.textContent = `${d.at}: ${d.message}`;
+      frag.prepend(div);
+    }
+    // Prepend new items on top
+    if (box.firstElementChild && box.firstElementChild.tagName === 'EM') {
+      box.innerHTML = '';
+    }
+    box.prepend(frag);
+  } catch (e) {
+    console.warn('pollDue failed', e);
+  }
+}
+
+// Hook buttons
+document.getElementById('btn-refresh-rem').addEventListener('click', refreshReminders);
+document.getElementById('rem-status').addEventListener('change', refreshReminders);
+
+// Initial load + periodic polling
+refreshReminders();
+setInterval(refreshReminders, 15000);  // refresh list every 15s
+setInterval(pollDue, 10000);           // check for due notifications every 10s
+</script>
+</body>
+</html>

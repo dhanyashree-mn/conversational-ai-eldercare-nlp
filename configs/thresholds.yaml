@@ -1,0 +1,4 @@
+intent_threshold: 0.0
+emotion_threshold: 0.7
+summary_latency_ms_cap: 800
+asr_model: small

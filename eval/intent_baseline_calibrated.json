@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.8889,
+  "macro_f1": 0.8917,
+  "suggested_threshold": 0.22,
+  "max_prob_stats": {
+    "p10": 0.2,
+    "p25": 0.21,
+    "p50": 0.26,
+    "p75": 0.29,
+    "p90": 0.31
+  }
+}

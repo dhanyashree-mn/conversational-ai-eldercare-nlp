@@ -1,0 +1,17 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Project artifacts
+models/
+logs/
+.env
+.DS_Store
+
+# Data caches
+data/cache/

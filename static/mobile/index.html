@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elder Assistant (Mobile)</title>
+
+  <!-- Simple inline styles so we don’t depend on extra files -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 45%, #020617 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 24px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #22c55e, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #ecfdf5;
+    }
+
+    .header-text h1 {
+      font-size: 1.3rem;
+      margin: 0 0 4px 0;
+    }
+
+    .header-text p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      flex: 1 1 auto;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .fallback-label {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .fallback-label span.icon {
+      font-size: 1rem;
+    }
+
+    .fallback-label input[type="file"] {
+      display: none;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin: 8px 0 4px;
+    }
+
+    .log {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1f2937;
+      min-height: 72px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    #result {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.22), rgba(30, 64, 175, 0.12));
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .debug-wrapper {
+      font-size: 0.8rem;
+    }
+
+    .debug-wrapper summary {
+      cursor: pointer;
+      color: #9ca3af;
+    }
+
+    .debug-wrapper summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .debug-wrapper summary::before {
+      content: "▶ ";
+      font-size: 0.7rem;
+    }
+
+    .debug-wrapper[open] summary::before {
+      content: "▼ ";
+    }
+
+    .tip {
+      margin: 0;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: left;
+    }
+
+    @media (prefers-color-scheme: light) {
+      body {
+        background: #e5e7eb;
+      }
+      .card {
+        background: #ffffff;
+        color: #111827;
+      }
+      .log {
+        background: #f9fafb;
+        border-color: #e5e7eb;
+      }
+      #result {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="card">
+      <header class="header">
+        <div class="header-icon">🗣️</div>
+        <div class="header-text">
+          <h1>Elder Assistant</h1>
+          <p>Tap the mic and speak naturally. I’ll respond out loud.</p>
+        </div>
+      </header>
+
+      <section class="controls">
+        <button id="btnRecord" class="primary-btn">
+          <span>🎤</span>
+          <span>Tap to start</span>
+        </button>
+
+        <label class="fallback-label">
+          <span class="icon">📁</span>
+          <span>Record (fallback)</span>
+          <input id="filePick" type="file" accept="audio/*" capture="microphone" />
+        </label>
+
+        <button id="btnSpeak" class="fallback-label" type="button" disabled>
+          <span class="icon">🔊</span>
+          <span>Play reply</span>
+        </button>
+
+      </section>
+
+      <section>
+        <div class="section-title">Last exchange</div>
+        <div id="result" class="log">—</div>
+      </section>
+
+      <section>
+        <div class="section-title">Reminder alerts</div>
+        <div id="alerts" class="log">No reminders due yet.</div>
+      </section>
+
+      <section class="debug-wrapper">
+        <details>
+          <summary>Debug info</summary>
+          <div id="debug" class="log">—</div>
+        </details>
+      </section>
+
+      <p class="tip">
+        Tip: For mic access on phones, open this page over <strong>HTTPS</strong> (e.g. via ngrok).
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "labels": [
+    "concerned",
+    "neutral",
+    "positive"
+  ],
+  "val_metrics": {
+    "accuracy": 0.6333,
+    "macro_f1": 0.6137,
+    "report": {
+      "0": {
+        "precision": 0.896551724137931,
+        "recall": 0.325,
+        "f1-score": 0.47706422018348627,
+        "support": 80.0
+      },
+      "1": {
+        "precision": 0.6739130434782609,
+        "recall": 0.775,
+        "f1-score": 0.7209302325581395,
+        "support": 80.0
+      },
+      "2": {
+        "precision": 0.5378151260504201,
+        "recall": 0.8,
+        "f1-score": 0.6432160804020101,
+        "support": 80.0
+      },
+      "accuracy": 0.6333333333333333,
+      "macro avg": {
+        "precision": 0.7027599645555372,
+        "recall": 0.6333333333333334,
+        "f1-score": 0.6137368443812119,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.7027599645555374,
+        "recall": 0.6333333333333333,
+        "f1-score": 0.6137368443812119,
+        "support": 240.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        26,
+        16,
+        38
+      ],
+      [
+        1,
+        62,
+        17
+      ],
+      [
+        2,
+        14,
+        64
+      ]
+    ],
+    "split": "val"
+  },
+  "test_metrics": {
+    "accuracy": 0.6,
+    "macro_f1": 0.5585,
+    "report": {
+      "0": {
+        "precision": 0.8421052631578947,
+        "recall": 0.2,
+        "f1-score": 0.32323232323232326,
+        "support": 80.0
+      },
+      "1": {
+        "precision": 0.6702127659574468,
+        "recall": 0.7875,
+        "f1-score": 0.7241379310344828,
+        "support": 80.0
+      },
+      "2": {
+        "precision": 0.5118110236220472,
+        "recall": 0.8125,
+        "f1-score": 0.6280193236714976,
+        "support": 80.0
+      },
+      "accuracy": 0.6,
+      "macro avg": {
+        "precision": 0.6747096842457964,
+        "recall": 0.6,
+        "f1-score": 0.5584631926461011,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.6747096842457962,
+        "recall": 0.6,
+        "f1-score": 0.5584631926461012,
+        "support": 240.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        16,
+        18,
+        46
+      ],
+      [
+        1,
+        63,
+        16
+      ],
+      [
+        2,
+        13,
+        65
+      ]
+    ],
+    "split": "test"
+  },
+  "model_path": "models\\emotion_w2v2",
+  "caps": {
+    "train_per_label": 200,
+    "val_per_label": 80,
+    "test_per_label": 80
+  },
+  "epochs": {
+    "head_only": 2,
+    "unfreeze": 0
+  }
+}

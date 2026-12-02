@@ -1,0 +1,28 @@
+quick_dials:
+  - key: nurse
+    name: "Nurse"
+    phone: "+441234567890"
+  - key: son
+    name: "Son"
+    phone: "+441111111111"
+  - key: daughter
+    name: "Daughter"
+    phone: "+442222222222"
+  - key: neighbor
+    name: "Neighbor Rina"
+    phone: "+443333333333"
+  - key: caretaker
+    name: "Caretaker"
+    phone: "+444444444444"
+  - key: doctor
+    name: "Doctor"
+    phone: "+445555555555"
+  - key: driver
+    name: "Car Driver"
+    phone: "+446666666666"
+  - key: Emergency Call
+    name: "999"
+    phone: "999"
+  - key: Police 
+    name: "Police"
+    phone: "112"

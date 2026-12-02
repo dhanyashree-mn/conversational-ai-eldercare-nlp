@@ -1,0 +1,99 @@
+{
+  "summaries": [
+    {
+      "model": "tiny",
+      "mean_wer": 0.451,
+      "median_latency_ms": 259,
+      "files": [
+        {
+          "file": "hello.ogg",
+          "ref": "Hello good morning",
+          "hyp": "Hello, good morning.",
+          "wer": 0.6667,
+          "latency_ms": 1773,
+          "rt_factor": 1.643
+        },
+        {
+          "file": "message1.ogg",
+          "ref": "Hey there this is software engineer",
+          "hyp": "here there this is software engineer",
+          "wer": 0.1667,
+          "latency_ms": 290,
+          "rt_factor": 13.064
+        },
+        {
+          "file": "message2.ogg",
+          "ref": "Sorry I can explain why I'm late",
+          "hyp": "Sorry, I can explain why I am late.",
+          "wer": 0.5714,
+          "latency_ms": 246,
+          "rt_factor": 13.299
+        },
+        {
+          "file": "message3.ogg",
+          "ref": "Hey man can you pass me that drink",
+          "hyp": "Hey man, can you pass me that drink?",
+          "wer": 0.25,
+          "latency_ms": 249,
+          "rt_factor": 15.356
+        },
+        {
+          "file": "message4.ogg",
+          "ref": "Hi there how are you",
+          "hyp": "Hi, how are you?",
+          "wer": 0.6,
+          "latency_ms": 259,
+          "rt_factor": 12.839
+        }
+      ]
+    },
+    {
+      "model": "small",
+      "mean_wer": 0.3538,
+      "median_latency_ms": 270,
+      "files": [
+        {
+          "file": "hello.ogg",
+          "ref": "Hello good morning",
+          "hyp": "Hello, good morning.",
+          "wer": 0.6667,
+          "latency_ms": 1593,
+          "rt_factor": 1.829
+        },
+        {
+          "file": "message1.ogg",
+          "ref": "Hey there this is software engineer",
+          "hyp": "Hey there, this is software engineer",
+          "wer": 0.1667,
+          "latency_ms": 301,
+          "rt_factor": 12.598
+        },
+        {
+          "file": "message2.ogg",
+          "ref": "Sorry I can explain why I'm late",
+          "hyp": "Sorry, I can explain why I'm late.",
+          "wer": 0.2857,
+          "latency_ms": 250,
+          "rt_factor": 13.043
+        },
+        {
+          "file": "message3.ogg",
+          "ref": "Hey man can you pass me that drink",
+          "hyp": "Hey man, can you pass me that drink?",
+          "wer": 0.25,
+          "latency_ms": 257,
+          "rt_factor": 14.863
+        },
+        {
+          "file": "message4.ogg",
+          "ref": "Hi there how are you",
+          "hyp": "Hi there. How are you?",
+          "wer": 0.4,
+          "latency_ms": 270,
+          "rt_factor": 12.339
+        }
+      ]
+    }
+  ],
+  "best_default": "small"
+}
