@@ -1,33 +1,25 @@
-# Conversational Agents for Eldercare Assistance using NLP
+# Voice-Based Eldercare Assistant
 ### MSc Major Project — University of Hertfordshire (2025/26)
 
 ## Overview
-An intelligent AI dialogue system designed to support elderly users through natural, empathetic conversation. Built using transformer-based large language models (LLMs) with a focus on context retention, intent recognition, and accessible human-agent interaction.
+A voice assistant designed to support older adults. It listens to the user, turns speech into text, works out what the user wants, notices the emotion in their voice, and replies in a suitable tone. It can also set and manage medication reminders.
 
-## Key Features
-- Intent classification and dialogue state management
-- Context-aware, multi-turn conversation handling
-- Empathy-focused response generation using LLMs
-- Designed for accessibility and ease of use for elderly users
+## What it does
+- **Speech recognition:** converts speech to text with faster-Whisper, and measures accuracy with word error rate (WER) on noisy test audio
+- **Speech emotion recognition:** a Wav2Vec2 model fine-tuned on the CREMA-D and RAVDESS emotional speech datasets, evaluated with accuracy and macro-F1
+- **Intent detection:** rule-based matching plus a scikit-learn classifier with calibrated confidence, evaluated on speech-recognised text
+- **Dialogue policy:** a tone-aware policy that adjusts the reply to the detected emotion and confidence
+- **Medication reminders:** create, list and cancel reminders, with a background scheduler and an SQLite database
+- **Web interface:** a Flask app
 
 ## Technologies Used
-`Python` `Transformer-based LLMs` `NLP` `Intent Classification` `Dialogue State Management` `HuggingFace`
+`Python` `Flask` `faster-Whisper` `Wav2Vec2` `HuggingFace Transformers` `PyTorch` `scikit-learn` `SQLite`
 
-## Project Structure
-```
-├── data/           # Training and test datasets
-├── models/         # Trained model files
-├── src/            # Source code
-│   ├── intent_classifier.py
-│   ├── dialogue_manager.py
-│   └── response_generator.py
-├── notebooks/      # Jupyter notebooks for experiments
-└── README.md
-```
-
-## Results
-The system successfully demonstrated context-aware, empathetic dialogue for eldercare scenarios. Full evaluation metrics are included in the project report.
+## About this repository
+This repository is a summary of my MSc major project. The full code and evaluation results are in my project report, which I am happy to share on request.
 
 ## Academic Context
-This project was completed as the major project component of the MSc in Artificial Intelligence and Robotics at the University of Hertfordshire.
+Completed as the major project of the MSc in Artificial Intelligence and Robotics (with Advanced Research) at the University of Hertfordshire.
 
+## Author
+Dhanyashree Madappa Nethravathi — [LinkedIn](https://linkedin.com/in/dhanyashree-mn-4aba94340)
